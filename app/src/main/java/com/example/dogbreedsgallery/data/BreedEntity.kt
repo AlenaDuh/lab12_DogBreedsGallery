@@ -16,3 +16,9 @@ data class BreedEntity(
     val isFavorite: Boolean = false
 )
 
+// Для одной породы можно сохранить несколько адресов фотографий.
+@Entity(tableName = "photos", primaryKeys = ["breedId", "url"])
+data class PhotoEntity(
+    val breedId: Int,
+    val url: String
+)
